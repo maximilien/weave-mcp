@@ -1,5 +1,34 @@
 # Weave MCP Server
 
+> **Archived: MCP is now built into [weave-cli](https://github.com/maximilien/weave-cli).**
+> Use [weave-cli v0.17.0 or later](https://github.com/maximilien/weave-cli/releases/tag/v0.17.0).
+> This repository is retained for history and receives no new features or fixes.
+
+## Migrate to the built-in MCP server
+
+Install the current `weave` binary and replace `weave-mcp` with:
+
+```sh
+weave --config /absolute/path/to/config.yaml mcp serve
+```
+
+MCP client configuration:
+
+```json
+{"mcpServers":{"weave":{"command":"/absolute/path/to/weave","args":["--config","/absolute/path/to/config.yaml","mcp","serve"]}}}
+```
+
+The REPL uses the built-in server automatically when `WEAVE_MCP_STDIO_PATH` is
+unset. All 31 tool names are preserved. For HTTP, authentication, TLS, and
+configuration changes, follow the
+[migration guide](https://github.com/maximilien/weave-cli/blob/main/docs/MCP_CONSOLIDATION.md).
+File new issues and feature requests in
+[weave-cli](https://github.com/maximilien/weave-cli/issues).
+
+The documentation below describes the historical standalone server.
+
+---
+
 A Model Context Protocol (MCP) server for vector database operations, built with
 Go and designed to work seamlessly with the
 [weave-cli](https://github.com/maximilien/weave-cli) tool.
